@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家庭共蓄時間存摺：順路帶藥存時間，不靠花錢也能跨區盡孝</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #142127;
+      --muted: #52606d;
+      --teal: #0f3d3e;
+      --teal-mid: #0f766e;
+      --amber: #d97706;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --max-w: 1000px;
+      --font-scale: 16px;
+      --story-cols: 2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: var(--font-scale); }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .ai-banner {
+      background: #111827;
+      color: #f8fafc;
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      letter-spacing: 0.04em;
+    }
+    .ai-banner strong { color: #fbbf24; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: calc(var(--max-w) + 40px);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; color: var(--teal); font-size: 1rem; text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--teal-mid); }
+    .nav-links a.btn-making {
+      background: var(--teal); color: #ffffff; padding: 6px 14px; border-radius: 999px; font-size: 0.86rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-mid) 100%);
+      color: #ffffff;
+      padding: 56px 20px 64px;
+    }
+    .hero-inner { max-width: var(--max-w); margin: 0 auto; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+    .badge-amber { background: var(--amber); color: #ffffff; }
+    .badge-ghost { background: rgba(255,255,255,0.14); color: #e2e8f0; }
+    .hero h1 { margin: 0 0 14px; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.25; }
+    .hero .subtitle { font-size: 1.06rem; color: #e2e8f0; margin: 0 0 24px; max-width: 780px; }
+    .one-liner {
+      background: rgba(255, 255, 255, 0.10);
+      border-left: 4px solid #fbbf24;
+      padding: 16px 20px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.96rem;
+      color: #f8fafc;
+    }
+    .one-liner strong { color: #fde68a; }
+    main { max-width: var(--max-w); margin: 0 auto; padding: 36px 20px 80px; }
+    section.block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 34px 32px;
+      margin-bottom: 36px;
+      position: relative;
+    }
+    @media (max-width: 640px) { section.block { padding: 22px 18px; } }
+    .sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+    .sec-num { background: var(--teal); color: #ffffff; font-size: 0.85rem; font-weight: 800; padding: 3px 11px; border-radius: 999px; }
+    section.block h2 { margin: 0; font-size: 1.5rem; color: var(--teal); }
+    .sec-desc { margin: 0 0 24px; color: var(--muted); font-size: 0.95rem; }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--story-cols), 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 760px) { .story-grid { grid-template-columns: 1fr; } }
+    .panel-card {
+      margin: 0; background: #fafafa; border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; position: relative;
+    }
+    .panel-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; cursor: zoom-in; background: #e2e8f0; }
+    .panel-body { padding: 14px 16px 16px; flex: 1; }
+    .panel-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 0.8rem; font-weight: 700; }
+    .tag { padding: 2px 9px; border-radius: 999px; background: #e2e8f0; color: #334155; }
+    .tag-start { background: #e0f2fe; color: #0369a1; }
+    .tag-conflict { background: #fee2e2; color: #b91c1c; }
+    .tag-turn { background: #dcfce7; color: #15803d; }
+    .tag-twist { background: #fef3c7; color: #b45309; }
+    .tag-cost { background: #fce7f3; color: #9d174d; }
+    .panel-caption { margin: 0; font-size: 0.94rem; color: var(--ink); line-height: 1.6; }
+    .video-shell {
+      width: 100%; aspect-ratio: 16 / 9; background: #0f172a; border-radius: 14px;
+      overflow: hidden; border: 1px solid #1e293b; margin-bottom: 18px;
+    }
+    .video-shell video, .video-shell iframe { width: 100%; height: 100%; border: 0; display: block; }
+    details.script-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; background: #f8fafc; }
+    details.script-box summary { cursor: pointer; font-weight: 700; color: var(--teal); font-size: 0.95rem; }
+    .poster-wrap { text-align: center; background: #f1f5f9; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .poster-wrap img { max-width: 100%; width: 720px; height: auto; border-radius: 10px; box-shadow: 0 12px 32px rgba(15,23,42,0.12); cursor: zoom-in; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 10px; font-size: 0.92rem; font-weight: 700; text-decoration: none; }
+    .btn-primary { background: var(--teal); color: #ffffff; }
+    .btn-outline { background: #ffffff; color: var(--teal); border: 1.5px solid var(--teal); }
+    .method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 720px) { .method-grid { grid-template-columns: 1fr; } }
+    .method-card { background: #f8fafc; border: 1px solid var(--border); border-top: 4px solid var(--teal-mid); border-radius: 12px; padding: 18px 20px; }
+    .method-card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--teal); }
+    .method-card p { margin: 0; font-size: 0.93rem; color: #334155; }
+    .reflection-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid var(--amber); border-radius: 10px; padding: 14px 18px; font-size: 0.93rem; margin-bottom: 28px; }
+    .critic-panel { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 28px; }
+    .critic-panel h3 { margin: 0 0 8px; color: var(--teal); font-size: 1.15rem; }
+    .critic-quote { background: #ffffff; border: 1px solid var(--border); border-left: 4px solid #475569; border-radius: 8px; padding: 14px 18px; font-size: 0.92rem; color: #334155; margin: 12px 0 18px; }
+    .critic-quote p { margin: 0 0 8px; }
+    .critic-quote p:last-child { margin-bottom: 0; }
+    .trio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 780px) { .trio-grid { grid-template-columns: 1fr; } }
+    .trio-card { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: 0.9rem; }
+    .trio-card h4 { margin: 0 0 8px; font-size: 0.92rem; }
+    .trio-both h4 { color: #15803d; }
+    .trio-self h4 { color: #b45309; }
+    .trio-critic h4 { color: #1d4ed8; }
+    .trio-card ul { margin: 0; padding-left: 18px; }
+    .trio-card li { margin-bottom: 5px; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: var(--teal); font-weight: 700; white-space: nowrap; }
+    tr:nth-child(even) td { background: #fafafa; }
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.9); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.86rem; padding: 24px 16px 48px; }
+    footer a { color: var(--teal-mid); font-weight: 600; }
+  
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #142127;
+      --teal: #0f3d3e;
+      --teal-mid: #0f766e;
+      --amber: #d97706;
+      --max-w: 1000px;
+      --story-cols: 2;
+      --font-scale: 16px;
+    }
+  </style>
+</head>
+<body>
+
+    <div class="ai-banner">
+      <strong>圖片與影片由 AI 生成</strong> ｜ 本作品為社會創新視覺故事企劃，圖中人物、場景與系統模擬數值（示意）皆非真實人物事件。
+    </div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#">家庭共蓄時間存摺｜視覺故事作品頁</a>
+        <nav class="nav-links">
+          <a href="#story">① 圖片故事</a>
+          <a href="#video">② AI 短片</a>
+          <a href="#poster">③ 視覺化海報</a>
+          <a href="#method">④ 方法自述與 AI 紀錄</a>
+          <a class="btn-making" href="making.html">完整製作紀錄 →</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="badges">
+          <span class="badge badge-amber">社會軌道｜期末視覺故事</span>
+          <span class="badge badge-ghost">借鏡日本 Fureai Kippu × 新北佈老時間銀行</span>
+          <span class="badge badge-ghost">112405023 李昆原</span>
+        </div>
+        <h1>家庭共蓄時間存摺：<br>順路帶藥存時間，不靠花錢也能跨區盡孝</h1>
+        <p class="subtitle">
+          當無電梯四樓獨居阿嬤的領藥難題，遇上每天經過巷口藥局的北漂上班族——我們能否打破「非親非故只能花錢買服務、長輩只能單向受助」的隱形假設？
+        </p>
+        <div class="one-liner"><strong>故事情境：</strong>住在無電梯公寓的北漂上班族小晴原本每天經過巷口藥局，卻眼看四樓阿嬤吃力爬樓、自己又趕不回中部老家；因為政府試辦數位「家庭共蓄時間存摺」打破了「<b>領藥只能花錢買服務、長輩只能單向受助、異地子女只能親自返鄉</b>」的假設，變成阿嬤靠白天電話問安／代收掛號自賺點數（體力不適由外縣市家人當地幫領藥跨區補位）、小晴順路代領換點轉贈老家父母或於里辦兌換專用垃圾袋與志工時數——同時也在海報與系統模型中誠實呈現基層數位輔導與肌力退化的潛在邊界。
+        </div>
+      </div>
+    </section>
+
+    <main id="blocks-container">
+
+      <!-- 區塊 1：圖片故事 -->
+      <section class="block" id="story" data-block="story">
+        
+        <div class="sec-head">
+          <span class="sec-num">① 圖片故事</span>
+          <h2><br></h2>
+        </div>
+        <p class="sec-desc"><span style="font-size: 15.2px;">家庭共蓄時間存摺</span></p>
+
+        <div class="story-grid" id="story-grid">
+          <figure class="panel-card">
+            
+            <img src="images/panel_01.jpg" alt="第 1 格：無電梯樓梯間擦身而過" data-zoom="">
+            <figcaption class="panel-body">
+              <div class="panel-meta"><span class="tag tag-start">第 1 格</span></div>
+              <p class="panel-caption">同一座無電梯樓梯間，四樓阿嬤撐著鐵扶手吃力下樓領藥，同棟小晴想搭把手卻怕非親非故太唐突。</p>
+            </figcaption>
+          </figure><figure class="panel-card">
+            
+            <img src="images/panel_02.jpg" alt="第 2 格：傍晚微雨經過巷口藥局" data-zoom="">
+            <figcaption class="panel-body">
+              <div class="panel-meta"><span class="tag tag-start">第 2 格</span></div>
+              <p class="panel-caption">每天下班都經過巷口藥局，卻幫不上樓上阿嬤，手機裡還掛著遠在中部老家父母的牽掛。</p>
+            </figcaption>
+          </figure>
+
+          
+
+          <figure class="panel-card">
+            
+            <img src="images/panel_03.jpg" alt="第 3 格：政府人員進社區宣傳數位時間存摺" data-zoom="">
+            <figcaption class="panel-body">
+              <div class="panel-meta"><span class="tag tag-conflict">第 3 格｜新服務登場</span></div>
+              <p class="panel-caption">政府借鏡日本 Fureai Kippu 與新北佈老時間銀行在社區推出數位「<b>家庭共蓄時間存摺</b>」，順路幫忙存的點數可以跨縣市轉贈；里辦也隨之接下第一線的試辦窗口。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="panel-card">
+            
+            <img src="images/panel_04.jpg" alt="第 4 格：清晨四樓門口順手接過健保卡" data-zoom="">
+            <figcaption class="panel-body">
+              <div class="panel-meta"><span class="tag tag-turn">第 4 格</span></div>
+              <p class="panel-caption">試辦採既有時間銀行數位平台介接、用藥責任 100% 留給藥局；里辦協助初次綁定後，早上出門前小晴在四樓門口順手接過阿嬤的健保卡。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="panel-card">
+            
+            <img src="images/panel_05.jpg" alt="第 5 格：下班順路過卡領不透光密封藥袋" data-zoom="">
+            <figcaption class="panel-body">
+              <div class="panel-meta"><span class="tag tag-turn">第 5 格</span></div>
+              <p class="panel-caption">下班順路經過藥局憑一次性《代領委託書》過卡取不透光密封藥袋；藥局只做原本健保給付的調劑與電話用藥確認，不增加額外行銷或補貼成本。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="panel-card">
+            
+            <img src="images/panel_06.jpg" alt="第 6 格：當面交還藥袋並接過阿嬤代收的掛號信" data-zoom="">
+            <figcaption class="panel-body">
+              <div class="panel-meta"><span class="tag tag-turn">第 6 格｜對等交換</span></div>
+              <p class="panel-caption">晚上按門鈴當面交還藥袋與健保卡、數位即時入帳，並接過阿嬤白天代收的掛號信——阿嬤靠電話問安／代收掛號自賺點數，體力不適時則由外縣市家人在當地幫長輩拿藥跨區補位。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="panel-card">
+            
+            <img src="images/panel_07.jpg" alt="第 7 格：窗邊看見中部媽媽傳來的異地互助訊息" data-zoom="">
+            <figcaption class="panel-body">
+              <div class="panel-meta"><span class="tag tag-twist">第 7 格</span></div>
+              <p class="panel-caption">同棟上班族累積的數位點數可跨區轉贈老家父母：剛抱著掛號信上樓，中部媽媽傳訊「隔壁棟年輕人剛順路幫我把慢性病藥拿回來了」。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="panel-card">
+            
+            <img src="images/panel_08.jpg" alt="第 8 格：月底里辦微笑以點數兌換專用垃圾袋" data-zoom="">
+            <figcaption class="panel-body">
+              <div class="panel-meta"><span class="tag tag-cost">第 8 格｜雙軌兌換</span></div>
+              <p class="panel-caption">點數除了跨區轉贈老家父母，也能在里辦兌換專用垃圾袋或志工時數——領藥，不必只靠花錢。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section><section class="block" id="video" data-block="video">
+        
+        <div class="sec-head">
+          <span class="sec-num">② AI 生成短片</span>
+          <h2><br></h2>
+        </div>
+        <p class="sec-desc"><strong>《回家的路上，順手帶回一份安心》</strong></p>
+
+        <div class="video-shell">
+          <video controls="" preload="metadata" playsinline="" poster="images/panel_01.jpg">
+            <source src="video/final_story.mp4" type="video/mp4">
+            您的瀏覽器不支援內嵌 MP4 播放，請直接開啟 <a href="video/final_story.mp4" style="color:#93c5fd;">video/final_story.mp4</a>。
+          </video>
+        </div>
+
+        <details class="script-box">
+          <summary>展開檢視：57 秒短片旁白與字幕逐格對照表（共 177 字，單行 ≤ 15 字）</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>格號</th><th>時間碼</th><th>字幕（與旁白一字不差）</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>00:00–00:08</td><td>下班回家，樓梯間又遇見四樓阿嬤。<br>想搭把手，卻怕太唐突。</td></tr>
+                <tr><td>2</td><td>00:08–00:15</td><td>巷口藥局每天經過，<br>樓上幫不上，中部老家也趕不回。</td></tr>
+                <tr><td>3</td><td>00:15–00:22</td><td>社區推出數位時間存摺，<br>順路存點數，還能跨縣市轉贈。</td></tr>
+                <tr><td>4</td><td>00:22–00:27</td><td>這一天出門前，<br>小晴順手接過阿嬤的健保卡。</td></tr>
+                <tr><td>5</td><td>00:27–00:34</td><td>下班順路過卡拿密封藥袋，<br>藥師照常調劑，再電話核對。</td></tr>
+                <tr><td>6</td><td>00:34–00:42</td><td>還回藥袋，接過阿嬤代收的掛號信；<br>自賺點數，不欠人情。</td></tr>
+                <tr><td>7</td><td>00:42–00:49</td><td>點數轉給老家，媽媽剛傳訊息：<br>隔壁年輕人順路幫她拿了藥。</td></tr>
+                <tr><td>8</td><td>00:49–00:57</td><td>點數能換垃圾袋，也能跨區照顧父母；<br>領藥，不必只靠花錢。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- 區塊 2：AI 短片 -->
+      
+
+      <!-- 區塊 3：視覺化海報 -->
+      <section class="block" id="poster" data-block="poster">
+        
+        <div class="sec-head">
+          <span class="sec-num">③ 視覺化海報</span>
+          <h2><br></h2>
+        </div>
+        <p class="sec-desc">
+          依社會軌道規範，以自建 7 變數系統因果回饋圖為主圖（4 存量、3 輔助變數、13 條綠正紅負箭頭、標出 B1／B2／R1 迴圈與主介入點），搭配工作台 A／B 實測模擬（標註「示意」）與三行落地檢核（點擊海報可放大）。
+        </p>
+
+        <div class="poster-wrap">
+          <img src="poster.png" alt="社會軌直式視覺化海報" data-zoom="">
+          <div class="action-row">
+            <a class="btn btn-primary" target="_blank" rel="noopener" href="https://richyli.github.io/teach/files/sims/systhink.html#m=eyJuIjpbWyLlrrbluq3lhbHok4TmmYLplpPpu57mlbgiLDI0MCwxNzUsMjAsMSxudWxsXSxbIuWklue4o+W4guWutuS6uueahOWllOazoueWsuWLniIsODAsMjc1LDgwLDEsbnVsbF0sWyLpmL/lrKTlsI3purvnhanku5bkurrnmoTlv4PnkIblo5PlipsiLDQ0MCwyNzUsODAsMSxudWxsXSxbIumYv+WspOeahOS4i+iCouiCjOWKm+iIh+ihjOWLleWKmyIsNzIwLDI3NSw1MCwxLG51bGxdLFsi6YSw6YeM6aCG6Lev5Luj6aCY55qE6aC7546HIiwzODAsNTUsMCwwLG51bGxdLFsi6Zi/5ayk542o6Ieq5LiK5LiL5qiT55qE6auU5Yqb6LKg5pOUIiw4MCw2NSw5MCwwLG51bGxdLFsi6Zi/5ayk6Ieq5bex5Ye66ZaA6LWw5YuV55qE5qyh5pW4Iiw3MjAsNjUsNTAsMCxudWxsXV0sImwiOltbMSwwLDEsMC4zLDAsMCwi5aSW57ij5biC5a625Lq65aWU5rOi55ay5Yue5oSI6auY77yM5oSI5pyJ5YuV5qmf5pS55Zyo55W25Zyw6aCG6Lev5bmr6ZW36Lyp6aCY6Jel6LO65Y+W6bue5pW46Leo5Y2A6KOc5L2N44CCIixudWxsXSxbMiwwLDEsMC4zLDAsMCwi6Zi/5ayk5bCN6bq754Wp5LuW5Lq655qE5b+D55CG5aOT5Yqb5oSI5aSn77yM5oSI5pyJ5YuV5qmf6Z2g55m95aSp6Zu76Kmx5ZWP5a6J5oiW5bmr5ZCM5qOf5Luj5pS25o6b6Jmf5L+h6Ieq6LO66bue5pW444CCIixudWxsXSxbMCwyLC0xLDAuNSwwLDAsIuWutuW6reWFseiThOaZgumWk+m7nuaVuOWFhei2s+aZgu+8jOmEsOWxhemghui3r+mgmOiXpeW+nuasoOS6uuaDhei9ieeCuuWwjeetieS6pOaPm++8jOacieaViOa4m+i8lemYv+WspOeahOW/g+eQhuWjk+WKm+OAgiIsbnVsbF0sWzAsNCwxLDAuNSwwLDAsIuW4s+aItum7nuaVuOWPr+i3qOWNgOi9iei0iOe1puS4iuePreaXj+eahOiAgeWutueItuavjeaIluaWvOmHjOi+puWFjOaPm+izh+a6kO+8jOaPkOmrmOmEsOmHjOmghui3r+S7o+mgmOeahOmgu+eOh+OAgiIsbnVsbF0sWzQsMCwtMSwwLjIsMCwwLCLmr4/mrKHllZ/li5XphLDph4zpoIbot6/ku6PpoJjpnIDmlK/ku5jlsI3mh4npu57mlbjvvIzmnIPmtojogJflrrbluq3lhbHok4TmmYLplpPpu57mlbjlrZjph4/jgIIiLG51bGxdLFs1LDEsMSwwLjIsMCwwLCLpmL/lrKTnjajoh6rkuIrkuIvmqJPnmoTpq5TlipvosqDmk5TmhIjph43vvIzlpJbnuKPluILlrrbkurrmhIjpoLvnuYHov5TphInovInpgIHvvIzntK/nqY3lpZTms6LnlrLli57jgIIiLG51bGxdLFs0LDEsLTEsMC41LDAsMCwi5ZCM5qOf6YSw5bGF6aCG6Lev5Luj6aCY6IO956mp5a6a6KOc5L2N6aCY6Jel6ZyA5rGC77yM55u05o6l6ZmN5L2O5aSW57ij5biC5a625Lq655qE5aWU5rOi55ay5Yue44CCIixudWxsXSxbNCwyLDEsMC4zLDAsMCwi5Zyo5oCV6bq754Wp5Yil5Lq644CB5qyg5Lq65oOF5q+U6Iqx6Yyi5pu06Zuj6YKE55qE5pel5bi46KeA5b+15LiL77yM6aC757mB5o6l5Y+X5Luj6aCY5pyD57Sv56mN5b+D55CG5aOT5Yqb44CCIixudWxsXSxbMiw0LC0xLDAuNSwwLDAsIuW/g+eQhuWjk+WKm+aEiOWkp+aZgu+8jOmYv+WspOaEiOS4jemhmOS4u+WLlemWi+WPo+m6u+eFqemEsOWxhe+8jOWwjuiHtOmghui3r+S7o+mgmOmgu+eOh+S4i+mZjeOAgiIsbnVsbF0sWzQsNiwtMSwwLjUsMCwwLCLphLDph4zpoIbot6/ku6PpoJjlvozvvIzpmL/lrKTljp/mnKzlm6DpoJjol6XogIzkuIvmqJPlh7rploDotbDli5XnmoTmqZ/mnIPpmqjkuYvmuJvlsJHjgIIiLG51bGxdLFs2LDMsMSwwLjIsMCwwLCLml6XluLjotbDli5XoiIfkuIrkuIvmqJPnmoTmtLvli5Xph4/lop7liqDvvIzmnInliqnmlrzntq3mjIHkuIvogqLogozlipvoiIfooYzli5XlipvjgIIiLG51bGxdLFszLDUsLTEsMC41LDAsMCwi5LiL6IKi6IKM5Yqb6IiH6KGM5YuV5Yqb57at5oyB6LyD5L2z5pmC77yM542o6Ieq5pKQ5om25omL54is5Zub5qiT55qE6auU5Yqb6LKg5pOU6LyD5L2O44CCIixudWxsXSxbNSw0LDEsMC41LDAsMCwi6Zi/5ayk542o6Ieq5LiK5LiL5qiT55qE6auU5Yqb6LKg5pOU5oSI6YeN77yM5oSI6ZyA6KaB5ZWf5YuV5ZCM5qOf6YSw5bGF6aCG6Lev5Luj6aCY5Y2U5Yqp44CCIixudWxsXV0sImUiOltbMSwwLDIwXV0sIlQiOjMwLCJuYW1lIjoi5a625bqt5YWx6JOE5pmC6ZaT5a2Y5pG6In0=">
+              開啟 7 變數系統思考工作台實測模型 ↗
+            </a>
+            <a class="btn btn-outline" href="poster.svg" target="_blank">檢視高解析向量原檔（SVG）</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 區塊 4：方法自述與 AI 紀錄 -->
+      <section class="block" id="method" data-block="method">
+        
+        <div class="sec-head">
+          <span class="sec-num">④ 方法自述與 AI 紀錄</span>
+          <h2>我怎麼想、AI 停在哪裡、以及外部評論家怎麼讀</h2>
+        </div>
+        <p class="sec-desc">
+          比照方法自述四句骨架，將 AI 的介入與我個人的修正決策寫成具體動作，並附上獨立新對話的外部評論家盲測對照。
+        </p>
+
+        <div class="method-grid">
+          <div class="method-card">
+            <h3>1. 我打破的假設是什麼（與 Boden 創意類型）</h3>
+            <p>原本大家以為除了血緣之外，替獨居長輩領藥只能靠「花錢買跑腿或交通服務」、獨居長輩只能當「單向受助者」、外縣市子女只能「親自返鄉」才算盡孝。本作品屬於 <strong>Boden 的轉化型＋組合型創意（以轉化為主）</strong>：結合日本 Fureai Kippu 異地轉贈機制與新北佈老時間銀行數位平台，改寫領藥的驅動規則。</p>
+          </div>
+          <div class="method-card">
+            <h3>2. 用了哪些 AI，用在哪一步</h3>
+            <p>在發想與收斂階段，使用大型語言模型協助盤點 7 變數系統盲點、撰寫故事骨架、角色固定卡與旁白字幕；在視覺製作階段，使用 Nano Banana 生圖模型以第 1 格與第 3 格作為參考圖鎖定角色產製 8 張 16:9 劇照，再將 8 張圖全數上傳至 <strong>Google Flow（Veo 3.1 - Lite）</strong>以圖生影片生成 8 段 8 秒動態片段，並搭配 <strong>Microsoft Edge 神經網路自然台灣女聲（曉臻）</strong>與 FFmpeg 剪輯燒錄雙行字幕；定稿前另開獨立對話以「外部評論家（期末作品版）」進行盲測檢核。</p>
+          </div>
+          <div class="method-card">
+            <h3>3. AI 停在哪裡（具體修改動作）</h3>
+            <p>AI 的初稿共有五處被我喊停重改：① AI 原先針對藥局設計「折價券／即期品」方案，經檢視發現會增加藥局毛利與作業動線負擔，我直接將藥局抽離為零額外負擔的純專業端；② AI 初版第 3、7 格突兀跳切里辦與深夜加班，我將 8 格重整為全程小晴視角的起承轉合；③ AI 原本寫成由小晴主動向里長提議制度，我改為「政府人員進社區宣傳試辦服務」才合理；④ AI 把存摺畫成紙本蓋章且漏掉雙來源儲值細節，我退回並重繪第 4、6、8 格全面改為數位化；⑤ AI 初版把里長的疑慮皺眉與忙碌疲態放進影片裡，我覺得這樣不像一支好的宣傳短片，遂參考示範節奏重繪第 3、8 格並重產兩支 Veo 影片、改寫為 177 字平實溫暖敘事，將「基層數位輔導負荷與 R1 肌力警示」的理性檢核留在直式視覺化海報與方法自述中呈現。</p>
+          </div>
+          <div class="method-card">
+            <h3>4. 哪裡是我自己的判斷</h3>
+            <p>將系統思考圖由 6 變數擴充為 7 變數（新增「家庭共蓄時間點數」存量並重連 13 條箭頭）、決定完整對齊日本 Fureai Kippu 與新北佈老時間銀行的「阿嬤自賺點數＋家人異地補位＋上班族雙軌兌換」、堅持取消掛門把改採健保卡當面交還合法動線、設定 26 歲北漂女性主角與台灣日常寫實電影風、以及堅持數位化與溫馨流暢的短片敘事調性（同時將成本轉移與 R1 肌力警示留於海報與方法自述中），皆是我主動拍板的判斷。</p>
+          </div>
+        </div>
+
+        <div class="reflection-box">
+          <strong>延伸反思：</strong>如果沒有 AI，這份企劃大概會停在文字與單張流程圖，卡在無法靠個人拍出跨老舊無電梯樓梯間、微雨巷口藥局與里辦公室的連戲劇照與動態短片；但若沒有我反覆指出「主角自己提議很怪」、「紙本太麻煩」、「旁白太機械」與「藥局補貼盲點」，AI 產出的只會是流於表面、經不起現實檢驗的半成品。
+        </div>
+
+        <div class="critic-panel">
+          <h3>外部評論家（期末作品版）獨立盲測與三區對照</h3>
+          <div class="critic-quote">
+            <p><strong>（1）最先注意到的三樣東西：</strong>① 八張無字敘事圖透過綠色小卡、牛皮紙袋、牛皮信封、手機與藍色垃圾袋捲的流轉，串起同棟年輕人順路領藥並至社區辦公室兌換物資；② 畫面與海報底部「誰受損」清楚對照出基層數位輔導與行政負荷；③ 海報以 7 變數因果回饋圖與 A／B 數據呈現主介入點，並誠實標出 R1 肌力退化警示與不成立條件。</p>
+            <p><strong>（2）作品在處理的問題：</strong>無電梯老舊公寓獨居長輩領藥不便、外縣市家人奔波疲勞、長輩怕欠人情的心理壓力，以及互助機制數位化伴隨的基層輔導成本轉移與長輩肌力退化問題。</p>
+            <p><strong>（3）看起來在挑戰的習以為常做法：</strong>挑戰「非親非故代領只能花錢買服務、獨居長輩只能單向受助、異地子女只能親自返鄉盡孝」，改以長輩自賺或家人異地補位並跨區轉贈的時間點數對等交換來銜接鄰里互助。</p>
+          </div>
+
+          <div class="trio-grid">
+            <div class="trio-card trio-both">
+              <h4>● 兩邊都有（核心對準）</h4>
+              <ul>
+                <li>打破「花錢買服務／單向受助／親自返鄉」三層假設。</li>
+                <li>阿嬤怕欠人情與外縣市家人奔波疲勞。</li>
+                <li>海報清楚呈現基層數位輔導負荷（誰受損）與 R1 肌力警示。</li>
+              </ul>
+            </div>
+            <div class="trio-card trio-self">
+              <h4>▲ 只在方法自述（靠圖說／旁白補齊）</h4>
+              <ul>
+                <li>第 7 格手機訊息具體是「中部媽媽收到隔壁棟年輕人順路幫忙拿藥」的異地反轉。</li>
+                <li>日本 Fureai Kippu 與新北佈老時間銀行之政策參照細節。</li>
+              </ul>
+            </div>
+            <div class="trio-card trio-critic">
+              <h4>◆ 只在評論家讀到（意外驗證）</h4>
+              <ul>
+                <li>評論家單靠「綠卡 → 牛皮藥袋 → 牛皮信封 → 手機 → 藍垃圾袋捲」五個無字物件流轉就完整讀懂整套互助與兌換動線。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 8px; color:var(--teal); font-size:1.15rem;">AI 紀錄總覽（每則提示詞一條）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>階段</th><th>問了什麼</th><th>AI 給的一句（關鍵回覆）</th><th>我怎麼處理</th></tr></thead>
+            <tbody>
+              <tr><td><strong>提案盲點檢核</strong></td><td>請 AI 針對原方案「藥局發放折價券／即期品」做系統思考質疑。</td><td>單戶規模不足支撐藥局行銷回報，且遺漏健保卡過卡動線與 R1 肌力退化風險。</td><td><strong>全面改向</strong>：將藥局退回純專業端，改設計對齊日本 Fureai Kippu 與新北佈老時間銀行的「家庭共蓄時間存摺」。</td></tr>
+              <tr><td><strong>7 變數系統實測</strong></td><td>依 7 變數與 13 條箭頭規格於系統思考工作台跑 A／B（強度 0 → 0.5）。</td><td>第 20 步心理壓力由 100.0 降至 72.7、代領頻率升至 11.9，但點數耗盡將引發震盪且肌力降至約 39。</td><td><strong>留並強化配套</strong>：保留實測數值並標註「示意」，明訂雙來源儲值與雨天／不適啟動配套。</td></tr>
+              <tr><td><strong>步驟 1 故事骨架</strong></td><td>貼上定稿企劃，請 AI 先問 3 題再產出一句話故事、主角與 8 格分鏡表。</td><td>初版第 3、7 格視角斷裂；次版由小晴主動提案並用紙本存摺。</td><td><strong>五度修訂</strong>：重排起承轉合、改由政府人員宣傳、全面數位化，並依示範節奏調整溫馨敘事調性。</td></tr>
+              <tr><td><strong>步驟 2 圖片故事</strong></td><td>以角色固定卡與第 1、3 格參考圖生成 8 張無字 16:9 劇照。</td><td>初版第 4、6、8 格含紙本，且第 3、8 格里長皺眉疲憊。</td><td><strong>多次重繪</strong>：移除第 4、6 格紙本，並將第 3、8 格重繪為里長微笑自然互動的數位溫馨版本。</td></tr>
+              <tr><td><strong>步驟 3 短片製作</strong></td><td>依分鏡寫旁白並於 Google Flow（Veo 3.1 - Lite）圖生影片。</td><td>生成 8 段 8 秒動態片段；初版離線語音機械感較重。</td><td><strong>升級重剪</strong>：重產新版第 3、8 格影片、改採 Edge 神經女聲曉臻配音並剪輯為 57 秒含雙行字幕成品。</td></tr>
+              <tr><td><strong>步驟 4 海報規劃</strong></td><td>依社會軌規劃直式海報，確保示意數字全數標明「示意」。</td><td>規劃 18 字主張、7 變數主圖、A／B 對照圖與三行落地檢核。</td><td><strong>精準向量繪製</strong>：以 SVG 精繪並轉高清 PNG，核對所有模擬數字皆標「示意」。</td></tr>
+              <tr><td><strong>步驟 5 外部評論家</strong></td><td>另開獨立對話僅給 8 張圖與海報進行盲測。</td><td>準確讀出三層被挑戰的假設、五項無字道具流轉、R1 警示與基層負荷。</td><td><strong>做成三區對照</strong>：於第 7 格圖說與短片字幕補強中部媽媽傳訊的異地反轉台詞。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="action-row" style="margin-top:26px;">
+          <a class="btn btn-primary" href="making.html">查看完整製作紀錄（每步提示詞與 AI 原文回覆）→</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      家庭共蓄時間存摺｜AI 創造力期末視覺故事作品（社會軌道）｜112405023 李昆原<br>
+      <a href="making.html">製作紀錄頁</a> · <a href="#story">回到圖片故事</a>
+    </footer>
+  
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視圖片"><img id="lightbox-img" src="" alt=""></div>
+  <script>
+    (function(){var lb=document.getElementById("lightbox"),img=document.getElementById("lightbox-img");document.querySelectorAll("img[data-zoom]").forEach(function(el){el.addEventListener("click",function(){img.src=el.src;img.alt=el.alt;lb.classList.add("open");});});lb.addEventListener("click",function(){lb.classList.remove("open");});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("open");});})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>製作紀錄｜家庭共蓄時間存摺：每一步的提示詞與 AI 回覆</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #142127;
+      --muted: #52606d;
+      --teal: #0f3d3e;
+      --teal-mid: #0f766e;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar a {
+      text-decoration: none;
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .topbar a:hover { color: var(--teal-mid); }
+    main {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+    .hero-card {
+      background: var(--teal);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      margin-bottom: 28px;
+    }
+    .hero-card h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    .hero-card p { margin: 0; color: #cbd5e1; font-size: 0.96rem; }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .step-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.28rem;
+      color: var(--teal);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .label-prompt { background: #e0f2fe; color: #0369a1; }
+    .label-ai { background: #f1f5f9; color: #475569; }
+    .label-human { background: #dcfce7; color: #15803d; }
+    blockquote {
+      margin: 6px 0 16px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+    .human-note {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.93rem;
+      color: #14532d;
+    }
+    .human-note ul { margin: 6px 0 0; padding-left: 18px; }
+    .human-note li { margin-bottom: 4px; }
+    .file-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .file-chip {
+      display: inline-block;
+      padding: 5px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .file-chip:hover { background: #f0fdfa; border-color: var(--teal-mid); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html">← 回到作品頁：家庭共蓄時間存摺</a>
+      <span style="color:#64748b; font-size:0.88rem;">112405023 李昆原｜社會軌期末作品製作紀錄</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-card">
+      <h1>製作紀錄：每一步的提示詞、AI 回覆與人工決策</h1>
+      <p>完整記錄從提案盲點檢視、7 變數系統思考模型實測、故事骨架四次迭代、角色固定卡與數位化重繪、56 秒短片旁白與提示詞、直式因果回饋海報，到獨立外部評論家盲測的每一步操作。</p>
+    </div>
+
+    <!-- 步驟 0 -->
+    <section class="step-card">
+      <h2>前置檢核與系統重構：6 變數升級為 7 變數數位模型</h2>
+      <span class="label label-prompt">使用的提示詞／指令</span>
+      <blockquote>先檢視原提案（藥局發折價券／即期品）需要修正的地方；隨後依我指定規格將系統思考模型由 6 變數擴充為 7 變數（新增存量「家庭共蓄時間點數」初始 20、更名「鄰里順路代領的頻率」、重連 13 條綠正紅負箭頭），於課程系統思考工作台實測「家庭共蓄時間點數 (−)→ 阿嬤對麻煩他人的心理壓力」（A＝0 → B＝0.5）第 20 步與第 30 步變化。</blockquote>
+      <span class="label label-ai">AI 與工作台實測關鍵回覆</span>
+      <blockquote>1. 盲點檢核指出原「藥局折價券／即期品」易與隱形假設自我打臉，且單戶規模不足支撐藥局成本，亦遺漏健保卡過卡動線與 R1 肌力退化風險。
+2. 工作台實測（第 1 步啟動時間點數 +20）：第 20 步心理壓力由 A＝100.0 降至 B＝72.7（−27.3）、鄰里順路代領頻率由 7.5 升至 11.9（+4.5）；同時揭露點數消耗快於儲值會在第 30 步引發家人疲勞震盪（88.6 vs 67.9），且兩組下肢肌力皆由 50 降至約 39。</blockquote>
+      <span class="label label-human">我的處理與判斷</span>
+      <div class="human-note">
+        <ul>
+          <li>將藥局退回純專業端（取消折價券、即期品與 LINE 審核），結合日本 Fureai Kippu 與新北佈老時間銀行重構「家庭共蓄時間存摺」。</li>
+          <li>取消掛門把拍照，改採「前晚／出門前順取健保卡 → 下班過卡領不透光密封袋 → 按門鈴當面交還」合法動線。</li>
+          <li>依實測結果明訂「雙來源儲值（阿嬤白天電話問安／代收掛號自賺＋外縣市家人當地幫領藥跨區補位）」與「防範 R1 肌力退化配套（雨天／寒流／不適優先啟動）」。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 步驟 1 -->
+    <section class="step-card">
+      <h2>步驟 1：故事骨架與 8 格分鏡表（歷經四次關鍵修訂）</h2>
+      <span class="label label-prompt">使用的提示詞（期末視覺故事骨架者）</span>
+      <blockquote>貼上定稿企劃與我打破的隱形假設，請 AI 先問最多 3 個問題，等我回答後再寫出一句話故事、主角三行、三幕結構與 8 格分鏡表（至少一格拍到受損或反對的人）。</blockquote>
+      <span class="label label-ai">AI 提問與初版回覆</span>
+      <blockquote>AI 先詢問三個關鍵決策（主角形象、視覺畫風、反對者出場方式）。依我選擇「26 歲北漂女性上班族（低馬尾、米白針織開衫、帆布托特包）＋台灣日常寫實電影感照片 16:9」後，AI 給出初版 8 格分鏡，其中第 3 格寫「有人提議、里長反對」、第 7 格突然跳去深夜里辦加班。</blockquote>
+      <span class="label label-human">我的四次具體修改動作</span>
+      <div class="human-note">
+        <ul>
+          <li><strong>第 1 次修訂（修順起承轉合）</strong>：退回原第 3、7 格突兀跳切，要求全程以小晴視角串聯，將中部媽媽訊息緊接第 6 格歸還藥袋之後，第 8 格再以月底到里辦結尾。</li>
+          <li><strong>第 2 次修訂（修正主角動機）</strong>：拒絕讓普通上班族自己向里長「提議發明制度」，改設定為政府推出的新試辦服務。</li>
+          <li><strong>第 3 次修訂（補齊因果細節）</strong>：明確安排第 3 格由身穿背心的政府人員進社區宣傳讓小晴得知新服務，同框帶出旁邊里長皺眉犯難的張力。</li>
+          <li><strong>第 4 次修訂（全面數位化並補齊完整機制）</strong>：指出紙本存摺過於繁瑣且遺漏雙來源儲值與雙軌兌換細節，拍板全面數位化並完整寫入「阿嬤白天電話問安／代收掛號自賺點數、體力不適由外縣市家人當地幫領藥跨區補位、同棟上班族點數可跨區轉贈老家父母或於里辦兌換專用垃圾袋／志工時數」。</li>
+        </ul>
+      </div>
+      <div class="file-list">
+        <a class="file-chip" href="01_故事骨架與分鏡表.md" target="_blank">檢視 01_故事骨架與分鏡表.md</a>
+      </div>
+    </section>
+
+    <!-- 步驟 2 -->
+    <section class="step-card">
+      <h2>步驟 2：角色畫風固定卡與 8 張 16:9 圖片故事</h2>
+      <span class="label label-prompt">使用的提示詞（角色與畫風固定卡 ＋ 照分鏡生圖）</span>
+      <blockquote>先撰寫台灣日常寫實電影感 35mm 劇照畫風與五位角色外觀固定卡，並嚴格規定「畫面裡不要出現任何文字、字母或數字」。生圖時先產第 1 格基準圖鎖定小晴與阿嬤長相，再以第 1 格為參考圖生成第 2–7 格，最後以第 1 格（小晴）與第 3 格（里長與同間里辦公室）為雙參考圖生成第 8 格。</blockquote>
+      <span class="label label-ai">AI 生圖與檢核結果</span>
+      <blockquote>8 張圖皆達成高度角色連戲與台灣真實社區質感（磨石子樓梯、微雨巷口藥局、里辦公室鋁門與電風扇），全套零亂碼文字；但在第 4 次數位化拍板前，初版第 4、6、8 格含有紙本小本子與木頭印章。</blockquote>
+      <span class="label label-human">我的挑圖與重繪處理</span>
+      <div class="human-note">
+        <ul>
+          <li>留用高度一致且無紙本元素的第 1、2、3、5、7 格。</li>
+          <li>退回並局部重繪第 4、6 格：在鎖定人物臉孔與光影前提下，將鞋櫃上的牛皮紙本與原子筆徹底移除。</li>
+          <li>退回並重繪第 8 格：取消成疊紙本與木頭印章，改為「小晴持手機在里辦換得淺藍色專用垃圾袋捲，電腦螢幕前里長疲憊揉額角並協助身旁兩位持手機的長輩」，精準呈現數位化後的基層輔導負荷。</li>
+        </ul>
+      </div>
+      <div class="file-list">
+        <a class="file-chip" href="02_角色畫風固定卡與生圖提示詞.md" target="_blank">檢視 02_角色畫風固定卡與生圖提示詞.md</a>
+      </div>
+    </section>
+
+    <!-- 步驟 3 -->
+    <section class="step-card">
+      <h2>步驟 3：55 秒 AI 生成短片旁白稿與 8 段圖生影片（參考示範敘事重修版）</h2>
+      <span class="label label-prompt">使用的提示詞（短片旁白稿撰寫者 ＋ 圖生影片一格動起來）</span>
+      <blockquote>依數位化 8 格分鏡表撰寫 50–55 秒旁白稿，並對照課程高分示範「收送櫃代洗」的平實敘事語氣（不列疑慮抱怨，結尾用一句短話回到打破的假設並自然呈現成本轉移）；另為 8 張起始圖分別撰寫英文圖生影片提示詞。</blockquote>
+      <span class="label label-ai">AI 產出結果</span>
+      <blockquote>初版旁白 205 字、在第 3 與第 8 格直接唸出「不會用、出事誰扛」「教長輩操作壓在基層身上」等疑慮口吻；於 Google Flow 使用 Veo 3.1 - Lite（720p · 8 秒 · 16:9 · x 1，共 80 點）實際生成 8 支動態片段並全數下載。</blockquote>
+      <span class="label label-human">我的處理</span>
+      <div class="human-note">
+        <ul>
+          <li><strong>重寫旁白並更換第 3、8 格畫面與影片</strong>：參考示範節奏並顧及宣傳短片的整體觀感，刪去影片中里長皺眉與說教式的疑慮抱怨；重繪第 3 格（里長親切微笑介紹）與第 8 格（里長開朗微笑完成專用垃圾袋兌換），於 Google Flow 以 Veo 3.1 - Lite（各 10 點）重產兩支無聲新片段替換，將總旁白精煉為 <strong>177 字</strong>，以「點數能換垃圾袋，也能跨區照顧父母；領藥，不必只靠花錢。」溫暖回到打破的假設（理性成本轉移與 R1 警示則集中於海報與方法自述交代）。</li>
+          <li>對全部 8 支 Veo 影片逐段抽取影格做視覺品檢，確認角色臉孔、服裝、手部與場景完全無變形、無亂碼。</li>
+          <li>試聽離線版語音（Microsoft Yating）後覺得機械感較重，決定改用跟課程示範同款的 <strong>Microsoft Edge 神經網路自然台灣女聲（曉臻 <code>zh-TW-HsiaoChenNeural</code>）</strong>原速合成 8 段旁白，並保留調低後的 Veo 原生環境音（14% 音量），透過 FFmpeg 剪輯串接為 <strong>57 秒</strong>（尾段靜停約 2 秒）、燒錄半透明黑底白字雙行字幕，輸出網頁串流優化版 <code>video/final_story.mp4</code> 嵌入作品頁。</li>
+        </ul>
+      </div>
+      <div class="file-list">
+        <a class="file-chip" href="03_短片旁白與圖生影片提示詞.md" target="_blank">檢視 03_短片旁白與圖生影片提示詞.md</a>
+        <a class="file-chip" href="video/final_story.mp4" target="_blank">開啟成品短片 final_story.mp4</a>
+      </div>
+    </section>
+
+    <!-- 步驟 4 -->
+    <section class="step-card">
+      <h2>步驟 4：社會軌直式視覺化海報</h2>
+      <span class="label label-prompt">使用的提示詞（視覺化海報規劃者）</span>
+      <blockquote>規劃一張社會軌直式海報，包含 20 字以內大字主張、以自建 7 變數因果回饋圖為主圖（標出變數、箭頭、迴圈、介入點）、工作台 A／B 模擬數值對照（所有模擬數字皆標「示意」）與三行說明（誰得利、誰受損、什麼情況下會不成立）。不請 AI 直接生流程圖以避免亂碼與箭頭錯誤。</blockquote>
+      <span class="label label-ai">AI 規劃與視覺製圖</span>
+      <blockquote>產出 18 字主張「順路帶藥存時間，不靠花錢也能跨區盡孝」，並以精準向量 SVG 編寫 1080×1680 直式海報再渲染為高解析 poster.png，完整納入 7 變數系統圖、第 20 步 A／B 條形圖（標註「示意」）、數位三步驟運作與三行落地檢核。</blockquote>
+      <span class="label label-human">我的處理</span>
+      <div class="human-note">
+        實測目視檢查高解析 PNG 確保 13 條紅綠箭頭、存量方框、輔助圓圈與文字完全零重疊，並核對所有系統工作台模擬數值旁皆有清楚「示意」標記。
+      </div>
+      <div class="file-list">
+        <a class="file-chip" href="04_視覺化海報規劃.md" target="_blank">檢視 04_視覺化海報規劃.md</a>
+        <a class="file-chip" href="poster.png" target="_blank">檢視高清海報 poster.png</a>
+      </div>
+    </section>
+
+    <!-- 步驟 5 -->
+    <section class="step-card">
+      <h2>步驟 5：外部評論家（期末作品版）盲測與線上交付</h2>
+      <span class="label label-prompt">使用的提示詞（外部評論家・期末作品版）</span>
+      <blockquote>另開完全不知情企劃與方法自述的獨立新對話，只提供 panel_01.jpg～panel_08.jpg 與 poster.png，請其扮演第一次看到作品的評論家回答：（1）最先注意到的三樣東西；（2）作品在處理什麼問題；（3）看起來在挑戰哪一個大家習以為常的做法；不評價好壞、不建議修改。</blockquote>
+      <span class="label label-ai">外部評論家真實盲測原文</span>
+      <blockquote>（1）最先注意到的三樣東西：
+1. 八張敘事圖完全沒有文字，僅透過綠色小卡、牛皮紙袋、牛皮信封、手機與藍色垃圾袋捲等物件在不同場景中的流轉，串起同棟年輕人替獨居長輩順路領藥並到社區辦公室兌換物資的過程。
+2. 第八張圖除了站在桌邊拿著藍色垃圾袋微笑的年輕人之外，同時把坐著看手機、皺眉揉眼的社區辦公室男性與身後拿著手機等待的兩位長輩放進同一個畫面裡，直接對應海報底部「誰受損（成本轉移處）」所寫的基層行政與數位輔導負擔。
+3. 海報以七變數因果回饋圖與 A／B 模擬數據呈現核心機制，當中除了標出「時間點數降低阿嬤麻煩他人的心理壓力」這條主介入點，也同時畫出「過度代領反讓長輩下肢肌力衰退（R1 警示）」與制度會不成立的條件。
+
+（2）這件作品在處理的問題：
+這件作品在處理無電梯老舊公寓獨居長輩上下樓領藥不便、外縣市家人奔波疲勞、長輩因不願欠人情而產生的心理壓力，以及當互助機制數位化運作時所伴隨的基層輔導成本轉移與長輩肌力退化問題。
+
+（3）看起來在挑戰的習以為常做法：
+它看起來在挑戰「非親非故的日常代領只能花錢買服務、獨居長輩只能單向受助、異地子女只能親自返鄉盡孝」的既有做法，改以不靠金錢交易、可由長輩自賺或家人異地補位並跨區轉贈的時間點數對等交換來銜接鄰里互助。</blockquote>
+      <span class="label label-human">我的對照與處置</span>
+      <div class="human-note">
+        <ul>
+          <li>盲測結果與方法自述高度吻合，驗證 8 張無字連戲圖與直式海報本身即能清楚傳達打破的假設與基層負荷，無須重改視覺。</li>
+          <li>針對盲測較難單從無字照片判讀的「第 7 格中部媽媽傳訊內容」，於作品頁第 7 格圖說與短片字幕中特別強化呈現，確保資訊完整閉環。</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
